@@ -1,0 +1,55 @@
+{
+  "id": "weathered_planks",
+  "title": "Weathered Planks",
+  "source": "https://polyhaven.com/a/weathered_planks",
+  "credits": {
+    "photography": "Dimitrios Savva",
+    "processing": "Dario Barresi"
+  },
+  "origin": "Poly Haven",
+  "license": "CC0-1.0",
+  "licensePage": "https://polyhaven.com/license",
+  "licenseText": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "filesAPI": "https://api.polyhaven.com/files/weathered_planks",
+  "tileWidthMetres": 2,
+  "grainDirection": "+V",
+  "modified": false,
+  "files": [
+    {
+      "name": "weathered_planks_diff_1k.jpg",
+      "map": "Diffuse",
+      "interpretation": "sRGB",
+      "width": 1024,
+      "height": 1024,
+      "mime": "image/jpeg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_diff_1k.jpg",
+      "bytes": 599581,
+      "sourceMD5": "5d7c9e7088bfa54490ba03ba15b660d8",
+      "sha256": "01c9a372cfd7a7bf471b59c2458ed3ccecc93448aebf7ba0cc5b3b5b6ed24349"
+    },
+    {
+      "name": "weathered_planks_nor_gl_1k.jpg",
+      "map": "nor_gl",
+      "interpretation": "linear non-color; OpenGL tangent-space +Y",
+      "width": 1024,
+      "height": 1024,
+      "mime": "image/jpeg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_nor_gl_1k.jpg",
+      "bytes": 681552,
+      "sourceMD5": "119541f6b143f21f0a6e9774e9208905",
+      "sha256": "381d298f3194ec4961b04b4912b9b6efea4b2ff7b914dac57e24c8b6b0be6a25"
+    },
+    {
+      "name": "weathered_planks_rough_1k.jpg",
+      "map": "Rough",
+      "interpretation": "linear non-color; R = roughness",
+      "width": 1024,
+      "height": 1024,
+      "mime": "image/jpeg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_planks/weathered_planks_rough_1k.jpg",
+      "bytes": 218802,
+      "sourceMD5": "4ca50b076e1fc58f6862a5b039a7d5c9",
+      "sha256": "a017728183597417a350d1846a5a46db9702ee6d472a21c5da2f23015d606aa3"
+    }
+  ]
+}

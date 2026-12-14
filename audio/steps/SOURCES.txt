@@ -1,0 +1,52 @@
+North Shore | Footstep recordings / 脚步声样本
+
+8 isolated one-shot files. 48 kHz, mono, 16-bit PCM WAV.
+These are edited sound recordings, not generated noise. Not recorded in Iceland.
+真实录音剪辑，不是冰岛现场采录。湿砾石为碎石与泥水两段录音混合，非单独实录。
+
+Source and licence:
+All source recordings by xkeril. Individual Freesound listings each specify
+Creative Commons Zero (CC0 1.0). Source pages checked 2026-12-13.
+https://creativecommons.org/publicdomain/zero/1.0/
+Credit is provided for traceability. Sources were the public HQ MP3 previews
+linked by each author page, not the original lossless masters.
+
+1. Footsteps on snow (clean) / boots on snow
+   https://freesound.org/people/xkeril/sounds/611277/
+2. Footstep gravel sneakers / walking on gravel
+   https://freesound.org/people/xkeril/sounds/639085/
+3. Footsteps on slush / boots on wet melting ground
+   https://freesound.org/people/xkeril/sounds/611278/
+
+Processing:
+Mono decode, 52 Hz high-pass to remove rumble, hand-selected contact windows,
+12 ms entry + 67 ms release fades, matched energy per contact and gentle
+peak rounding. Gravel includes a quiet slush layer 11.5–13 dB down,
+14–48 ms later, low-pass 12.9 kHz to soften the wet surface. No looped
+background or reverb baked in. Source cut windows in seconds (01 to 04):
+  snow: 4.450 to 4.799, 19.451 to 19.896, 29.742 to 30.090, 34.952 to 35.438
+  https://cdn.freesound.org/previews/611/611277_13504080-hq.mp3
+  input SHA-256: 9b36865a7e69f5d2cab94102a36ac2f66a6b16dee8727dfe58c75f9d49154dd5
+  gravel: 0.632 to 0.993, 2.427 to 2.773, 3.628 to 4.103, 5.385 to 5.762
+  https://cdn.freesound.org/previews/639/639085_13504080-hq.mp3
+  input SHA-256: cff680a0d7ad68a213aa28a3458979818a68d00252a40054fa97b96fd06bad89
+  slush: 0.350 to 0.687, 1.540 to 1.850, 7.104 to 7.450, 11.602 to 11.958
+  https://cdn.freesound.org/previews/611/611278_13504080-hq.mp3
+  input SHA-256: 1438a4998937e579f8f7750b868d132f133927fd1f822e64e70ad19c6cd3bda4
+
+Integration:
+Use each clip once per foot contact. Draw without immediate repeats.
+Rate 0.965–1.035, very narrow alternating pan if desired, speed-dependent gain.
+Start at gain 0.5–0.8 for the step bus, adjusting for the actual ambience.
+Do not play footsteps merely because a key is held if movement is blocked.
+
+Checks after decode: estimated dBTP (4x), dBFS energy / 400 ms,
+onset (ms, relative -15 dB in 5 ms bins), duration (ms)
+  snow-01.wav  -6.83  -24.65  30  349
+  snow-02.wav  -8.83  -25.1  35  445
+  snow-03.wav  -7.34  -25.4  20  348
+  snow-04.wav  -9.65  -24.72  30  486
+  gravel-01.wav  -5.94  -25.68  40  361
+  gravel-02.wav  -6.22  -26.2  30  346
+  gravel-03.wav  -6.34  -26.11  35  475
+  gravel-04.wav  -6.24  -26.24  20  377

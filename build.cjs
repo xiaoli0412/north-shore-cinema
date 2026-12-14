@@ -1,0 +1,19 @@
+const fs=require('node:fs'),path=require('path');const base=__dirname;
+let embedded;
+function previous(left,right) {
+ if(embedded==null)embedded=fs.readFileSync(path.resolve(base,'index.html'),'utf8');
+ let i=embedded.indexOf(left);if(i<0)throw Error('Embedded data not found: '+left); i+=left.length;
+ let j=embedded.indexOf(right,i);if(j<0)throw Error('Embedded terminator not found: '+right);
+ return embedded.slice(i,j)
+}
+function data(file,id,slot) {
+ if(fs.existsSync(file) && !process.argv.includes('--embedded')) return fs.readFileSync(file).toString('base64');
+ let value=id?JSON.parse(previous('const terrainImages={},terrainPaths=',',ridgeLoader=new T.TextureLoader();'))[id].split(',')[1]:JSON.parse(previous('const recorded=',',banks={snow:[],gravel:[]}'))[slot];
+ if(typeof value!=='string'||!value.length)throw Error('Incomplete assets: '+file);
+ return value
+}
+const catalog=process.env.NORTH_ASSETS || path.resolve(base,'../north-shore-game');const vendor=process.env.THREE||path.resolve(base,'../../../generated-video/tools/openmotion/library/skills/openmotion-design-remix/vendor/three-0.147.0/build/three.min.js');const read=f=>fs.readFileSync(path.join(base,f),'utf8'); const photos=["snow_02_nor_gl_1k.jpg","snow_02_diff_1k.jpg","dark_rock_nor_gl_1k.jpg","dark_rock_diff_1k.jpg","dark_rock_arm_1k.jpg"],names=['snowN','snowC','basaltN','basaltC','basaltARM'];const maps=Object.fromEntries(photos.map((v,i)=>[names[i],'data:image/jpeg;base64,'+data(path.join(catalog,'textures',v),names[i])]));
+for(const [name,id] of [['diff','woodC'],['nor_gl','woodN'],['rough','woodR']])maps[id]='data:image/jpeg;base64,'+data(path.join(process.env.WINTER_WOOD||path.join(base,'wood'),'weathered_planks_'+name+'_1k.jpg'),id);
+if(!fs.existsSync(path.join(base,'winter-wall-v2.js')))for(const [name,id] of [['diff','wallC'],['nor_gl','wallN'],['rough','wallR']])maps[id]='data:image/jpeg;base64,'+data(path.join(process.env.VIDEY_WALL||path.join(base,'wall'),'painted_plaster_wall_'+name+'_1k.jpg'),id);
+const recordings=["snow-01.wav","snow-02.wav","snow-03.wav","snow-04.wav","gravel-01.wav","gravel-02.wav","gravel-03.wav","gravel-04.wav"];const soundData=recordings.map((name,i)=>data(path.join(catalog,'audio','steps',name),null,i));
+const script=['north-storm.js','terrain-detail.js','world.js','north-water.js','ocean.js','cliffs.js','detail.js','north-geometry.js','geology.js','route-markers.js','north-boat.js','videy-house.js','winter-wall-v2.js','Rime-Skiff-Precision.js','winter-cafe.js','winter-marina.js','weather.js','flurry.js','winter-field.js','winter-finishes.js','winter-room.js','north-optics.js','camera.js','chart.js','field-input.js','field-hud.js','snow-finder.js','bridge.js','play.js'].filter(f=>fs.existsSync(path.join(base,f))).map(read).join('\n').replace('/*ROUTE*/',()=>read('coast-route.js')).replace('/*EMBED_MAPS*/{}',()=>JSON.stringify(maps)).replace('/*STEPS*/[]',()=>JSON.stringify(soundData));const out='<!--\n'+read('THREE-LICENSE.txt')+'\n-->\n'+read('template.html').replace('/*FIELD_STYLE*/',()=>read('field-hud.css')+'\n'+read('field-map.css')+'\n'+(fs.existsSync(path.join(base,'snow-finder.css'))?read('snow-finder.css'):'')).replace('/*THREE_HERE*/',()=>fs.existsSync(vendor)&&!process.argv.includes('--embedded')?fs.readFileSync(vendor,'utf8'):previous('</script><script>','</script><script>')).replace('/*SCRIPT_HERE*/',()=>script); if(process.argv.includes('--check')){if(read('index.html')!==out)throw Error('Rebuild differs from index.html');console.log('Exact offline reproduction verified')}else fs.writeFileSync(path.join(base,'index.html'),out);console.log('WINTER CAMERA built:',Buffer.byteLength(out));

@@ -1,0 +1,77 @@
+/* Snow Finder: photographic controls confined to the frame edges. */
+.snow-finder{
+ --ink:#fffdf6;--sun:#ffce83;--gutter:clamp(15px,2.85vw,72px);
+ --edge:clamp(12px,2.42vh,38px);--sans:"Segoe UI Variable Text","PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;
+ --meter:"Cascadia Mono","SFMono-Regular","Consolas","Liberation Mono",monospace;
+ position:fixed;inset:0;z-index:5;pointer-events:none;user-select:none;
+ font:500 clamp(13px,.94vw,18px)/1.3 var(--sans);letter-spacing:.035em;line-height:1.25;
+ color:var(--ink);font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #061015b0,0 0 9px #0b171f87;
+}
+.snow-finder[hidden],.snow-finder [hidden]{display:none!important}
+.snow-finder *{box-sizing:border-box}
+.snow-finder :is(div,button){display:flex;align-items:center}
+.snow-finder .sf-top,.snow-finder .sf-base{
+ position:absolute;left:0;right:0;justify-content:space-between;
+ padding-inline:var(--gutter);padding-inline-start:max(var(--gutter),env(safe-area-inset-left));padding-inline-end:max(var(--gutter),env(safe-area-inset-right))
+}
+.snow-finder .sf-top{top:0;padding-top:max(var(--edge),env(safe-area-inset-top));padding-bottom:clamp(24px,5.2vh,75px);background:linear-gradient(180deg,#06121b76,#06121b39 45%,transparent)}
+.snow-finder .sf-base{bottom:0;padding-bottom:max(var(--edge),env(safe-area-inset-bottom));padding-top:clamp(32px,6vh,88px);background:linear-gradient(0deg,#020d16a1,#06141c55 47%,transparent)}
+.snow-finder span{font:inherit;letter-spacing:inherit;opacity:1;margin:0;white-space:nowrap}
+.snow-finder button{
+ border:0;border-radius:0;color:inherit;background:none;letter-spacing:inherit;font:inherit;text-shadow:inherit;
+ min-height:42px;min-width:38px;gap:.55em;justify-content:center;white-space:nowrap;padding:5px 8px;pointer-events:auto;
+ cursor:pointer;touch-action:manipulation;transition:color .1s ease-out,transform .11s ease-out
+}
+.snow-finder button:disabled{opacity:.52;cursor:progress}
+.snow-finder button:focus-visible{outline:1px solid var(--sun);outline-offset:1px}
+.snow-finder button:active:not(:disabled){transform:scale(.96)}
+.snow-finder button[aria-pressed=true]{color:var(--sun)}
+.snow-finder svg{width:1.34em;height:1.34em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #07121cac)}
+.snow-finder small,.snow-finder kbd{font:500 .81em/1.2 var(--meter);opacity:.84;letter-spacing:.018em;margin:0}
+.snow-finder .sf-film{margin-inline-start:-.78em}
+.snow-finder .sf-film>div{gap:.57em;letter-spacing:.09em}
+.snow-finder .sf-film button svg{width:1.03em}
+.snow-finder .sf-tools,.snow-finder .sf-release{gap:clamp(6px,1.25vw,28px)}
+.snow-finder .sf-lens,.snow-finder .sf-ev{font:500 1.09em/1 var(--meter);letter-spacing:-.025em}
+.snow-finder .sf-lens{margin-inline-start:-.8em;gap:clamp(5px,.74vw,24px)}
+.snow-finder .sf-lens [data-act=focus]{gap:.5em}
+.snow-finder .sf-pair button{padding:3px;min-width:34px}
+.snow-finder .sf-pair button svg{width:1.05em}
+.snow-finder .sf-pair span{text-align:center;min-width:4ch}
+.snow-finder .sf-ev{position:absolute;left:50%;transform:translateX(-50%);gap:.4em}
+.snow-finder .sf-ev [data-meter]{width:7ch;font-size:.92em}
+.snow-finder .sf-range{--value:6;display:block;position:relative;width:clamp(108px,9.6vw,192px);height:2.2em;margin:.06em 2px 0}
+.snow-finder .sf-range i,.snow-finder .sf-range em{position:absolute;width:1px;height:.32em;top:.69em;left:calc(var(--stop) * 100% / 12);background:currentColor;box-shadow:0 1px 2px #101f28bd}
+.snow-finder .sf-range i.sf-stop{top:.43em;height:.58em}
+.snow-finder .sf-range em{left:calc(var(--value) * 100% / 12 - 1px);top:.1em;height:1.02em;width:3px;background:var(--sun)}
+.snow-finder .sf-range small{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font:.69em/1 var(--meter);white-space:nowrap;opacity:.95}
+.snow-finder .sf-range small:first-of-type{left:0}.snow-finder .sf-range small:last-of-type{left:100%}
+.snow-finder [data-act=shutter] svg{width:2.35em;height:2.35em;stroke-width:1.1;fill:currentColor;fill-rule:evenodd}
+.snow-finder .sf-toast{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);max-width:88vw;width:max-content;line-height:1.6;text-align:center}
+@media (hover:hover) and (pointer:fine){.snow-finder button:hover:not(:disabled){color:var(--sun)}}
+@media (max-width:1100px){
+ .snow-finder .sf-ev{position:static;transform:none}
+ .snow-finder .sf-lens{gap:2px}.snow-finder .sf-release{gap:4px}
+ .snow-finder .sf-pair button{min-width:29px}
+}
+@media (max-width:870px){
+ .snow-finder .sf-ev{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--edge) + 46px)}
+ .snow-finder .sf-base{padding-top:115px}
+ .snow-finder .sf-toast{bottom:calc(var(--edge) + 112px)}
+}
+@media (max-width:610px){
+ .snow-finder{--gutter:13px;--edge:10px;font-size:12px}
+ .snow-finder .sf-top{padding-bottom:24px}.snow-finder .sf-tools{gap:0}
+ .snow-finder .sf-lens{margin:0;justify-content:space-between;position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(var(--edge) + 46px)}
+ .snow-finder .sf-ev{position:static;transform:none;gap:0}
+ .snow-finder .sf-range{display:none}
+ .snow-finder .sf-release{gap:0}
+ .snow-finder .sf-release kbd{display:none}
+ .snow-finder button{padding:5px;min-width:32px}
+ .snow-finder .sf-pair button{min-width:32px}
+}
+@media (prefers-reduced-motion:reduce){.snow-finder button{transition:none}.snow-finder button:active:not(:disabled){transform:none}}
+
+.snow-finder [data-act=shutterSpeed]{position:absolute;left:50%;translate:-50% 0;font:500 1.08em/1 var(--meter);letter-spacing:-.015em}
+@media(max-width:548px){.snow-finder [data-act=shutterSpeed]{left:var(--gutter);top:calc(40px + var(--edge));translate:0 0;padding-inline:0}}
+

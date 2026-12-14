@@ -1,0 +1,111 @@
+/* North Shore / Field Atlas. Snow, carbon and one warm emulsion mark. */
+body.north-field :is(#ui,#guide,#strip,#status){display:none!important}
+body.north-field #point{border-color:#fff2cc;box-shadow:0 1px 3px #101a1d77;z-index:3}
+#north-atlas{
+ --p:clamp(18px,3.7vw,80px);--e:clamp(16px,3.6vh,52px);
+ --cream:#fffdf5;--ochre:#ffdb9a;--shadow:0 1px 4px #061116c9,0 0 11px #0e1a20a3;
+ --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+ position:fixed;inset:0;pointer-events:none;z-index:4;
+ color:var(--cream);font:400 clamp(13px,.92vw,16px)/1.5 "Segoe UI Variable Text","Microsoft YaHei UI",sans-serif;
+ text-shadow:var(--shadow);letter-spacing:.055em;user-select:none;font-variant-numeric:tabular-nums
+}
+#north-atlas [hidden],#north-atlas.nf-bare,#north-atlas.nf-open>:not(.nf-info,.nf-note){display:none!important}
+#north-atlas button{color:inherit;background:none;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-width:34px;min-height:40px;padding:6px 10px;border:0;letter-spacing:inherit;white-space:nowrap;cursor:pointer;pointer-events:auto;text-shadow:inherit;font:inherit;transition:transform .11s ease-out,color .12s}
+#north-atlas button:active{transform:scale(.966)}
+#north-atlas button:focus-visible{outline:1px solid var(--ochre);outline-offset:1px;border-radius:2px}
+#north-atlas svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #07111980)}
+#north-atlas kbd,#north-atlas small{font:500 .85em/1.15 var(--mono);opacity:.8;letter-spacing:0}
+#north-atlas .nf-name{font:500 clamp(19px,1.45vw,28px)/1.6 "Songti SC",STSong,SimSun,serif;letter-spacing:.24em}
+#north-atlas .nf-hint{font-size:.88em;margin-top:3px;letter-spacing:.065em;opacity:.9}
+#north-atlas .nf-trail,#north-atlas .nf-look,#north-atlas .nf-meter{position:absolute;display:flex;align-items:center;justify-content:space-between;left:0;right:0;padding:clamp(63px,9vh,125px) var(--p) var(--e);bottom:0;background:linear-gradient(transparent,#101e2642 56%,#0a151e92)}
+#north-atlas .nf-trail{opacity:0;visibility:hidden;transition:opacity .24s ease-out,visibility 0s linear .24s}
+#north-atlas .nf-trail button{pointer-events:none}
+#north-atlas.nf-peek .nf-trail,#north-atlas .nf-trail:focus-within{opacity:1;visibility:visible;transition:none}
+#north-atlas.nf-peek .nf-trail button{pointer-events:auto}
+#north-atlas :is(.nf-dock,.nf-look>div,.nf-meter>div,.nf-pair,.nf-row){display:flex;align-items:center}
+#north-atlas .nf-dock{gap:.6em}
+#north-atlas .nf-bearing{position:absolute;bottom:var(--e);left:calc(50% - 68px);width:136px;height:48px;padding:0;overflow:hidden;opacity:.92;flex-direction:column;gap:5px;font:11px/1.22 var(--mono);font-weight:500;letter-spacing:.1em;background:radial-gradient(ellipse,#18242c55,transparent 70%);border-radius:50%;white-space:pre}
+#north-atlas .nf-ticks{display:block;position:relative;width:144px;height:10px;mask-image:linear-gradient(90deg,transparent 5%,#000 33%,#000 75%,transparent 95%)}
+#north-atlas .nf-ticks i{position:absolute;bottom:0;width:1px;height:3px;background:currentColor;box-shadow:0 1px 2px #0c161bec}
+#north-atlas .nf-ticks i.nf-mid{height:6px}
+#north-atlas .nf-ticks i.nf-major{height:9px}
+#north-atlas .nf-index{position:absolute;top:2px;left:calc(50% - 2px);border-top:4px solid var(--ochre);border-left:2.5px solid transparent;border-right:2.5px solid transparent;filter:drop-shadow(0 1px 1px #101b22)}
+#north-atlas .nf-connected{display:none;position:absolute;bottom:var(--e);right:var(--p);opacity:.75}
+#north-atlas.nf-pad:not(.nf-peek,.nf-photo,.nf-paused) .nf-connected{display:flex}
+#north-atlas:not(.nf-armed) .nf-connected{color:var(--ochre)}
+#north-atlas .nf-chart{display:none;position:absolute;bottom:var(--e);left:var(--p);width:clamp(145px,min(14vw,26vh),232px);aspect-ratio:1}
+#north-atlas.nf-mapped .nf-chart{display:block}
+#north-atlas #chart{display:block;position:static;width:100%;height:100%;aspect-ratio:1;box-shadow:none;cursor:pointer;pointer-events:auto;opacity:1;filter:drop-shadow(0 2px 11px #0e1c224f);background:transparent;border-radius:50%}
+#north-atlas .nf-finder,#north-atlas .nf-rest,#north-atlas.nf-photo :is(.nf-bearing,.nf-trail,.nf-chart),#north-atlas.nf-paused :is(.nf-bearing,.nf-chart,.nf-trail){display:none}
+#north-atlas.nf-photo .nf-finder{display:block}
+#north-atlas .nf-look{top:0;bottom:auto;background:linear-gradient(#09151ea0,#121f2947 50%,transparent);padding:calc(var(--e) - 6px) var(--p) 60px}
+#north-atlas .nf-look button{position:relative;opacity:.84}
+#north-atlas .nf-look [aria-pressed=true]{opacity:1}
+#north-atlas .nf-look [aria-pressed=true]::after{content:"";position:absolute;bottom:2px;left:11px;right:11px;height:1px;background:var(--ochre)}
+#north-atlas .nf-mask{position:absolute;inset:calc(var(--e) + 57px) calc(var(--p) + 7px);opacity:.78;filter:drop-shadow(0 1px 2px #0e182047)}
+#north-atlas .nf-mask i{width:clamp(17px,1.75vw,35px);aspect-ratio:1;position:absolute;border:solid var(--cream);border-width:1px 0 0 1px}
+#north-atlas .nf-mask i:nth-child(2){right:0;transform:rotate(90deg)}
+#north-atlas .nf-mask i:nth-child(3){bottom:0;right:0;transform:rotate(180deg)}
+#north-atlas .nf-mask i:nth-child(4){bottom:0;transform:rotate(-90deg)}
+#north-atlas .nf-params,#north-atlas .nf-capture{gap:.45em}
+#north-atlas .nf-params{letter-spacing:0}
+#north-atlas .nf-pair{font:1em var(--mono)}
+#north-atlas .nf-pair button{padding:5px 2px}
+#north-atlas .nf-ev,#north-atlas .nf-mm{text-align:center;min-width:6ch}
+#north-atlas [data-do=shutter] svg{width:2.1em;height:2.1em;stroke-width:1}
+#north-atlas [data-do=shutter] svg path{fill:var(--cream);fill-rule:evenodd}
+#north-atlas.nf-paused .nf-rest{display:flex;align-items:center;gap:.9em;position:absolute;bottom:0;left:0;right:0;padding:100px var(--p) var(--e);background:linear-gradient(transparent,#101a21a5)}
+#north-atlas .nf-info{position:absolute;right:0;top:0;bottom:0;width:min(92vw,495px);padding:clamp(16px,6vh,72px) var(--p) 25px 60px;background:linear-gradient(90deg,transparent,#0b181ed9 12%,#0a171eeb);pointer-events:auto;overflow-y:auto;font-size:13px;text-shadow:none}
+#north-atlas .nf-info .nf-row{justify-content:space-between}
+#north-atlas .nf-state{color:var(--ochre);font-size:.94em;margin:1.3em 0}
+#north-atlas dl{display:grid;grid-template-columns:1fr 1fr minmax(104px,auto);margin:15px 0;border-top:1px solid #fff3;border-bottom:1px solid #fff3;padding:1em 0;line-height:clamp(2.1em,5vh,3.5em);white-space:nowrap}
+#north-atlas dd{margin:0;text-align:right;letter-spacing:0;color:#e7ecee}
+#north-atlas .nf-note{position:absolute;top:15%;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;opacity:0;text-align:center;transition:opacity .18s ease-out}
+#north-atlas.nf-notify .nf-note{opacity:1;transition:none}
+@media (hover:hover) and (pointer:fine){#north-atlas button:hover{color:var(--ochre)}}
+@media(max-width:980px){
+ #north-atlas{--p:18px;--e:14px;font-size:12px}
+ #north-atlas button{padding:5px 7px;gap:.42em}
+ #north-atlas .nf-params,#north-atlas .nf-capture{gap:0}
+ #north-atlas .nf-hint,#north-atlas .nf-capture [data-do=opticsReset]{display:none}
+}
+@media(max-width:780px){
+ #north-atlas .nf-meter{flex-direction:column;gap:0;padding-bottom:4px}
+ #north-atlas .nf-mask{bottom:95px}
+ #north-atlas.nf-peek .nf-bearing,#north-atlas .nf-look small{display:none}
+ #north-atlas .nf-look button{padding:4px 5px}
+}
+@media(max-width:510px){
+ #north-atlas{--p:10px;font-size:11px}
+ #north-atlas .nf-hint,#north-atlas .nf-fit,#north-atlas .nf-look kbd,#north-atlas .nf-peek .nf-bearing{display:none}
+ #north-atlas .nf-trail{justify-content:center}
+ #north-atlas .nf-pair button{min-width:21px}
+ #north-atlas .nf-info{font-size:11px;width:100vw;padding-left:37px}
+ #north-atlas .nf-chart{width:122px}
+ #north-atlas.nf-mapped .nf-bearing{display:none}
+ #north-atlas .nf-params button{padding:0 4px}
+}
+@media(prefers-reduced-motion:reduce){
+ #north-atlas *,#north-atlas button{transition:none!important}
+ #north-atlas button:active{transform:none!important}
+}
+/* The bearing sits beside the map only while the chart is requested. */
+#north-atlas .nf-way{position:absolute;bottom:calc(clamp(10px,2.2vh,44px) + clamp(131px,min(11.8vw,21.6vh),182px) * .23);left:calc(clamp(14px,2.55vw,58px) + clamp(131px,min(11.8vw,21.6vh),182px) - 4px);font-size:clamp(12px,.91vw,15px);line-height:1.55;letter-spacing:.05em;text-shadow:0 1px 3px #07141acc,0 0 13px #162832}
+#north-atlas .nf-dest{font-size:1.25em;font-weight:500;letter-spacing:.13em}
+#north-atlas .nf-direction{white-space:nowrap}
+#north-atlas .nf-switch{font-size:.91em;min-height:32px;padding:3px 0;opacity:.89}
+#north-atlas .nf-info{padding-top:clamp(15px,4vh,42px)}
+#north-atlas .nf-state{margin:.68em 0}
+#north-atlas .nf-trip,#north-atlas .nf-image,#north-atlas .nf-tools{font-size:.95em;color:#e7eff1;line-height:1.8}
+#north-atlas .nf-tools{display:flex;align-items:center;justify-content:space-between;gap:1em}
+#north-atlas.nf-photo .nf-tools{display:none}
+#north-atlas dl{line-height:clamp(1.9em,4.22vh,3.4em);padding:.7em 0;margin:.7em 0}
+#north-atlas [data-do=comfort][aria-pressed=true]{color:var(--ochre)}
+#north-atlas .nf-rest{flex-wrap:wrap}
+@media(max-width:890px){#north-atlas.nf-mapped .nf-bearing{display:none}}
+@media(max-width:525px),(max-height:530px){#north-atlas .nf-way{bottom:26px;left:127px;font-size:11px}}
+@media(max-width:600px){#north-atlas .nf-rest{gap:.15em}#north-atlas .nf-rest .nf-name{width:100%}}
+
+body.new-finder #north-atlas.nf-photo .nf-finder{display:none}
+
+body.new-finder #north-atlas.nf-photo .nf-note{display:none}

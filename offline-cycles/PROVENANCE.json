@@ -1,0 +1,27 @@
+{
+  "generated": "2026-12-14 UTC",
+  "third_party": [{
+    "path": "snow_field_2_puresky_2k.hdr",
+    "title": "Snow Field 2 (Pure Sky)",
+    "contributors": ["Sergej Majboroda (original HDRI)", "Jarod Guest (sky edit)"],
+    "provider": "Poly Haven",
+    "asset": "https://polyhaven.com/a/snow_field_2_puresky",
+    "api": "https://api.polyhaven.com/files/snow_field_2_puresky",
+    "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/snow_field_2_puresky_2k.hdr",
+    "license": "CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_md5": "b89ecaa1ac90078090531b5b8b1dec33",
+    "source_sha256": "9abccc5b1ab71effb5f28e4239eb7bd8066cad8da871b28baa622c74deda858d",
+    "change": "No file edits; mapped with rotation and intensity in Blender only."
+  }],
+  "originals": [{
+    "path":"SK-416-Rig.glb",
+    "source":"RIME-416-Precision / Sculta 0.4.6 / independently measured original game geometry",
+    "source_sha256":"a61a52b6c04009c332b6d95e0ecb52e9b91eb89d2611779d0d5b15f4e1733967",
+    "source_package_publication":"No license from the Blender or Sculta software is applied to the model. Original creative assets follow the project owner's repository license, if any."
+  }],
+  "references_only_no_redistributed_images":[
+    "https://linder.se/en/files/download/3248#page=9",
+    "https://marine.honda.com/outboards/models/portable/BF15-20",
+    "https://docs.blender.org/manual/en/4.3/render/cycles/render_settings/light_paths.html"
+  ]
+}

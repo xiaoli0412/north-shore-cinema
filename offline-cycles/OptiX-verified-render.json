@@ -1,0 +1,55 @@
+{
+  "blender": "4.3.2",
+  "engine": "CYCLES",
+  "device": "GPU",
+  "deviceBackend": "OPTIX",
+  "devices": [
+    {
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "type": "OPTIX"
+    }
+  ],
+  "threads": 7,
+  "samples": 128,
+  "maxBounces": 12,
+  "diffuse": 5,
+  "glossy": 7,
+  "transmission": 9,
+  "transparent": 9,
+  "volumeBounces": 2,
+  "adaptive": true,
+  "denoise": "OPTIX",
+  "resolution": [
+    1860,
+    1280
+  ],
+  "look": "AgX - Medium High Contrast",
+  "exposure": 0.36000001430511475,
+  "camera": "01 • full frame from stern-quarter",
+  "APERTURE": 5.599999904632568,
+  "FOCUS": 7.246647834777832,
+  "renderTimeSec": 33.953,
+  "cameraLocation": [
+    4.820000171661377,
+    -5.789999961853027,
+    1.7300000190734863
+  ],
+  "cameraQuaternionWXYZ": [
+    0.7148094177246094,
+    0.6097755432128906,
+    0.22220170497894287,
+    0.26047593355178833
+  ],
+  "cameraTarget": [
+    -0.34,
+    0.35,
+    0.45
+  ],
+  "sensorWidthMM": 36.0,
+  "lensMM": 42.0,
+  "cameraAxis": "GLB (X,Y,Z) to Blender (X,-Z,Y)",
+  "mesh": "a61a52b6c04009c332b6d95e0ecb52e9b91eb89d2611779d0d5b15f4e1733967",
+  "hdr": "9abccc5b1ab71effb5f28e4239eb7bd8066cad8da871b28baa622c74deda858d",
+  "fileSHA256": "8c2676c475aa0ffe77fc6a094d85fc2158ff14cfe6e9537be8d6ecb41a7fb778",
+  "sourceSHA256": "4a973eff10024e3ed610237854bf78c3b71acea453ebc7911bbfa61cc34cb91c"
+}

@@ -1,0 +1,55 @@
+{
+  "blender": "4.3.2",
+  "engine": "CYCLES",
+  "device": "GPU",
+  "deviceBackend": "OPTIX",
+  "devices": [
+    {
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "type": "OPTIX"
+    }
+  ],
+  "threads": 7,
+  "samples": 104,
+  "maxBounces": 12,
+  "diffuse": 5,
+  "glossy": 7,
+  "transmission": 9,
+  "transparent": 9,
+  "volumeBounces": 2,
+  "adaptive": true,
+  "denoise": "OPTIX",
+  "resolution": [
+    1600,
+    1100
+  ],
+  "look": "AgX - Medium High Contrast",
+  "exposure": 0.36000001430511475,
+  "camera": "02 • photographer at helm",
+  "APERTURE": 5.599999904632568,
+  "FOCUS": 1.557080626487732,
+  "renderTimeSec": 19.25,
+  "cameraLocation": [
+    0.9200000166893005,
+    -1.840000033378601,
+    1.2899999618530273
+  ],
+  "cameraQuaternionWXYZ": [
+    0.7832680940628052,
+    0.5927852392196655,
+    0.11305472254753113,
+    0.14938317239284515
+  ],
+  "cameraTarget": [
+    0.255,
+    -0.16,
+    0.78
+  ],
+  "sensorWidthMM": 36.0,
+  "lensMM": 42.0,
+  "cameraAxis": "GLB (X,Y,Z) to Blender (X,-Z,Y)",
+  "mesh": "a61a52b6c04009c332b6d95e0ecb52e9b91eb89d2611779d0d5b15f4e1733967",
+  "hdr": "9abccc5b1ab71effb5f28e4239eb7bd8066cad8da871b28baa622c74deda858d",
+  "fileSHA256": "36b7bcae5ee1a1a7f5e0df8a4fa34fca3d0e3dcf23eb2029cb170c396d279e64",
+  "revision": "previous distant terrain; identical cockpit, light and optics"
+}

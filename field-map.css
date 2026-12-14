@@ -1,0 +1,5 @@
+/* Only the on-demand terrain layer. No bezel, no glass panel, no opaque base. */
+#north-atlas .nf-chart { width:clamp(131px,min(11.8vw,21.6vh),182px); left:clamp(14px,2.55vw,58px); bottom:clamp(10px,2.2vh,44px); }
+#north-atlas .nf-chart #chart { border-radius:0; box-shadow:none; filter:none; background:transparent; opacity:1; clip-path:ellipse(45% 49%); }
+#north-atlas .nf-chart #chart:focus-visible { outline:0; filter:drop-shadow(0 0 2px #ffe3a6); }
+@media(max-width:525px),(max-height:530px) { #north-atlas .nf-chart { width:126px; left:6px; bottom:5px; } }
